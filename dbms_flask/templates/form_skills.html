@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Skills{% endblock title %}
+{% block body %}
+
+    <form method="POST" action="">
+        {{ form.hidden_tag() }}
+        <fieldset class="container">
+        <legend class="border-bottom mb-4">{{legend}}</legend>
+       
+        
+        <div class="col-md-6">
+            {{ form.skill.label(class="form-label") }}
+            {% if form.skill.errors %}
+                {{ form.skill(class="form-control form-control-lg is-invalid") }}
+                <div class="invalid-feedback">
+                    {% for error in form.skill.errors %}
+                        <span>{{ error }}</span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                {{ form.skill(class="form-control") }}
+            {% endif %}
+            
+        </div>
+        <br>
+        <div class="form-group">
+            {{ form.submit(class="btn btn-outline-info") }}
+        </div>
+
+    </fieldset> 
+    </form>
+
+{% endblock body %}

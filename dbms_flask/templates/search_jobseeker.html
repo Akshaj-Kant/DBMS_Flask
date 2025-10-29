@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% block title %}View Details{% endblock title %}
+{% block body %}
+
+<fieldset class="container">
+    <legend class="border-bottom mb-4">Applicant Details</legend>
+
+    <div class="p-1 mb-4 bg-danger text-white">Email: {{userrow.email}}</div>
+
+
+    {% if jobseeker %}
+    <div class="col-md-6">
+        <table class="table table-sm">
+            <tbody class="table-warning">
+                <tr>
+                    <th>Full Name</th>
+                    <td>{{jobseeker.fullname}}</td>
+
+                </tr>
+                <tr>
+                    <th>Gender</th>
+                    <td>
+                    {% if jobseeker.gender==1 %}
+                        Male 
+                    {% else %}
+                        {% if jobseeker.gender==2 %}
+                            Female 
+                        {% else %}
+                            Rather Not Say
+                        {% endif %}
+                    {% endif %}
+                        
+                    </td>
+                </tr>
+                <tr>
+                    <th>Contact No</th>
+                    <td>{{jobseeker.contactno}}</td>
+                </tr>
+                <tr>
+                    <th>City</th>
+                    <td>{{jobseeker.city}}</td>
+                </tr>
+                <tr>
+                    <th>DOB</th>
+                    <td>{{jobseeker.dob.date()}}</td>
+                </tr>
+                <tr>
+                    <th>College</th>
+                    <td>{{jobseeker.college}}</td>
+                </tr>
+                <tr>
+                    <th>Qualification</th>
+                    <td>{{jobseeker.qualification}}</td>
+                </tr>
+                <tr>
+                    <th>Total Experience</th>
+                    <td>{{jobseeker.totalexp}}</td>
+                </tr>
+
+                <tr>
+                    <th>Profession</th>
+                    <td>{{jobseeker.profession}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+    {% endif %}
+    {% if jobskills|length>0 %}
+    <legend class="border-bottom mb-4">Skills</legend>
+
+    <div class="col-md-6">
+
+
+        <table class="table table-sm">
+
+            <tbody>
+                {% for item in jobskills %}
+                <tr class="table-warning">
+                    <td>{{item.skill}}</td>
+                </tr>
+                {% endfor %}
+            <tbody>
+
+        </table>
+
+    </div>
+    {% endif %}
+
+    {% if jobexp|length>0 %}
+    <legend class="border-bottom mb-4"> Experience</legend>
+
+    <div class="col-md-6">
+
+        <table class="table table-sm">
+
+            <tbody>
+                <tr class="table-danger">
+                    <th>Company</th>
+                    <th>Designation</th>
+                    <th>Start Year</th>
+                    <th>End Year</th>
+
+
+                </tr>
+                {% for item in jobexp %}
+                <tr class="table-warning">
+                    <td>{{item.company}}</td>
+                    <td>{{item.designation}}</td>
+                    <td>{{item.startyear}}</td>
+                    <td>{{item.endyear}}</td>
+                </tr>
+                </tr>
+
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+    {% endif %}
+
+    {% if jobcert|length>0 %}
+
+    <legend class="border-bottom mb-4"> Certification</legend>
+
+    <div class="col-md-12">
+
+
+        <table class="table table-sm" style="table-layout: fixed;">
+
+            <tbody>
+                <tr class="table-danger">
+                    <th>Certification Name</th>
+                    <th>URL</th>
+                </tr>
+                {% for item in jobcert %}
+                <tr class="table-warning">
+                    <td>{{item.certname}}</td>
+                    <td style="word-wrap: break-word; width: 800px;">{{item.certurl}}</td>
+                </tr>
+
+
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+    {% endif %}
+
+
+    {% if jobproj|length>0 %}
+
+    <legend class="border-bottom mb-4"> Projects</legend>
+
+    <div class="col-md-12">
+
+
+        <table class="table table-sm">
+
+            <tbody>
+                <tr class="table-danger">
+                    <th>Project Name</th>
+                    <th>Description</th>
+                </tr>
+                {% for item in jobproj %}
+                <tr class="table-warning">
+                    <td>{{item.projname}}</td>
+                    <td>{{item.description}}</td>
+                </tr>
+
+
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+    {% endif %}
+
+</fieldset>
+
+{% endblock body %}

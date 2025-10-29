@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}View Applicants{% endblock title %}
+{% block body %}
+
+
+  <fieldset class="container">
+   
+        
+    <legend class="border-bottom mb-4"> Applied Jobs</legend>
+    
+    
+    <div class="col-md-6">
+      {% if viewrecord|length>0 %} 
+      <table class="table table-sm">
+      
+        <tbody class="table-warning">
+          {% for item in viewrecord %}
+    
+          
+          <tr>
+            <th>Company</th>
+            <td>{{item.companyname}}</td>
+          </tr>
+          <tr>
+            <th>Email</th>
+            <td>{{item.email}}</td>
+          </tr>
+          <tr>
+            <th>No of Openings</th>
+            <td>{{item[1].numopening}}</td>
+          </tr>
+          <tr>
+            <th>Total Experience</th>
+            <td>{{item[1].totalexp}}</td>
+          </tr>
+          <tr>
+            <th>Job Title</th>
+            <td>{{item[1].title}}</td>
+          </tr>
+          <tr>
+            <th>Skills</th>
+            <td>{{item[1].skills}}</td>
+          </tr>
+          <tr>
+            <th>Date Posted</th>
+            <td>{{ item[1].dateposted.date()  }}</td>
+          </tr>
+          <tr>
+            <th>Status</th>
+            <td>{% if item[1].status %}
+              Open
+            {% else %}
+              Close
+            {% endif %}
+            </td>
+          </tr>
+          <tr>
+            <th></th>
+            <td><a class="btn btn-outline-danger btn-sm mx-1" type="button"
+              href="{{ url_for('jobapplicants.delrec8',id=item.id) }}">Delete </a></td>
+          </tr>
+          
+          <tr>
+            <td class="table-light" colspan="2">&nbsp;</td>
+          </tr>
+
+          {% endfor %}
+        </tbody>
+        
+      </table>
+      
+        
+      {% else %}
+       
+        <div class="p-1 mb-2 bg-info text-white">No jobs applied</div>
+
+      {% endif %}
+    </div>
+      
+
+    
+    
+    
+  </fieldset>
+
+{% endblock body %}

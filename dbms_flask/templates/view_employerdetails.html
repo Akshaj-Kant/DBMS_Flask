@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}View Employer Details{% endblock title %}
+{% block body %}
+
+
+  <fieldset class="container">
+    <legend class="border-bottom mb-4">View Employer Details</legend>
+
+    
+      {% if viewrecord %}
+      <div class="col-md-6">
+      <table class="table table-sm">
+        <tbody  class="table-secondary">
+          <tr>
+            <th>Company Name</th>
+            <td>{{viewrecord.companyname}}</td>
+
+          </tr>
+          <tr>
+            <th>Contact No</th>
+            <td>{{viewrecord.contactno}}</td>
+          </tr>
+          <tr>
+            <th>Email</th>
+            <td>{{viewrecord.email}}</td>
+          </tr>
+          <tr>
+            <th>City</th>
+            <td>{{viewrecord.city}}</td>
+          </tr>
+          <tr>
+            <th>Industry</th>
+            <td>{{viewrecord.industry}}</td>
+          </tr>
+          <tr>
+            <td colspan="2">
+              <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a class="btn btn-outline-secondary btn-sm mx-1" href="{{ url_for('employers.updaterec5',id=viewrecord.id,currentuserid=current_user.get_id()) }}" type="button">Edit </a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+      {% else %}
+      <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+        <a class="btn btn-warning" type="button" href="{{ url_for('employers.addnew5') }}">Add Details </a>
+      </div>
+      
+      {% endif %}
+      
+    
+
+    
+  </fieldset>
+{% endblock body %}

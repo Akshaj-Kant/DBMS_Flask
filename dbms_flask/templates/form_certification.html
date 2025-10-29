@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Certification{% endblock title %}
+{% block body %}
+
+
+<form method="POST" action="">
+    {{ form.hidden_tag() }}
+    <fieldset class="container">
+        <legend class="border-bottom mb-4">{{legend}}</legend>
+
+
+        <div class="col-md-6">
+            {{ form.certname.label(class="form-label") }}
+            {% if form.certname.errors %}
+            {{ form.certname(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.certname.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.certname(class="form-control") }}
+            {% endif %}
+        </div>
+
+
+        <div class="col-md-6">
+            {{ form.certurl.label(class="form-label") }}
+            {% if form.certurl.errors %}
+            {{ form.certurl(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.certurl.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.certurl(class="form-control") }}
+            {% endif %}
+        </div>
+
+        <br>
+
+        <div class="form-group">
+            {{ form.submit(class="btn btn-outline-info") }}
+        </div>
+
+    </fieldset>
+</form>
+
+
+{% endblock body %}

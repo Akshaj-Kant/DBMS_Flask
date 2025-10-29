@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Search Jobseeker{% endblock title %}
+{% block body %}
+    <fieldset class="container">
+      <legend class="border-bottom mb-4">Jobs</legend>
+      <div class="col-md-12">
+
+        {% if viewrecord %}
+         <table class="table table-sm">
+      
+        <tbody>
+          {% for item in viewrecord %}
+          <tr>
+            <th class="table-danger" width="200px">Job Title</th>
+            <td class="table-warning"><a href="{{ url_for('search.jobdesc',id=item.id) }}">{{item.title}}</a></td>
+          </tr>
+          <tr>
+            <th class="table-danger">No. of Openings</th>
+            <td class="table-warning">{{item.numopening}}</td>
+          </tr>
+          <tr>
+            <th class="table-danger">Experience (Years)</th>
+            <td class="table-warning">{{item.totalexp}}</td>
+          </tr>
+          <tr>
+            <th class="table-danger">Skills</th>
+            <td class="table-warning">{{item.skills}}</td>
+          </tr>  
+          <tr>
+            <th class="table-danger">DatePosted</th>
+            <td class="table-warning">{{item.dateposted}}</td>
+          </tr>
+          <tr>
+            <th class="table-danger">Status</th>
+            <td class="table-warning">    
+              {% if item.status==1 %}
+                        Open
+              {% else %}
+                        Close
+              {% endif %}
+                    
+                   
+            </td>
+          </tr> 
+            
+          <tr> 
+            <td>
+
+            </td>
+            <td align="right">
+              {% if item.status==1 %}
+              <a class="btn btn-danger btn-sm" type="button" href="{{ url_for('jobapplicants.addnew8',id=item.id) }}">Apply</a>
+              {% else %}
+              <button type="button" class="btn btn-danger btn-sm" disabled>Apply</button>
+              {% endif %}
+             
+          </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+       </table>
+       {% else %}
+       <div class="p-1 mb-2 bg-info text-white">No Jobs Posted</div>
+      {% endif %}
+    
+      </div>
+    </fieldset>
+
+{% endblock body %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Search Jobs{% endblock title %}
+{% block body %}
+
+<form method="POST" action="">
+    {{ form.hidden_tag() }}
+    <fieldset class="container">
+        <legend class="border-bottom mb-4">Search Jobs</legend>
+        <div class="col-md-8">
+            {{ form.skills.label(class="form-control-label") }}
+            {{ form.skills(class="form-control form-control-lg") }}
+           <br> {{ form.submit(class="btn btn-outline-info") }}
+  
+         
+        </div>
+      
+          
+    
+
+    </fieldset>
+
+</form>
+
+
+{% endblock body %}

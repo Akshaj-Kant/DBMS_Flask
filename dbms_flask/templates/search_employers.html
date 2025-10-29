@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Search Jobs {% endblock title %}
+{% block body %}
+
+    <fieldset class="container">
+      <legend class="border-bottom mb-4">Companies</legend>
+      <div class="col-md-8">
+
+        {% if viewrecord1 %}
+         <table class="table table-sm">
+      
+        <tbody>
+
+          {% for item in viewrecord1 %}
+          <tr>
+            <th class="table-danger" style="width: 200px;">Company Name</th>
+            <td class="table-warning"><a href="{{url_for('search.view_emp',id=item[0].user_id)}}">{{item[0].companyname}}</a></td>
+          </tr>
+          <tr>
+            <th class="table-danger">Contact No</th>
+            <td class="table-warning">{{item[0].contactno}}</td>
+          </tr>
+          <tr>
+            <th class="table-danger">Email</th>
+            <td class="table-warning">{{item[0].email}}</td>
+          </tr>
+          <tr>
+            <th class="table-danger">City</th>
+            <td class="table-warning"> {{item[0].city}}</td>
+          </tr>
+          <tr>
+            <th class="table-danger">Industry</th>
+            <td class="table-warning">{{item[0].industry}}</td>
+          </tr>  
+          <tr>
+            <th class="table-danger text-danger">Jobs Posted</th>
+            <th class="table-warning text-danger" >{{item[1]}}</td>
+          </tr>
+          <th class="table-danger text-danger">Total Openings</th>
+          <th class="table-warning text-danger">{{item[2]}}</td>
+          <tr>
+          <tr class="bg-light">
+            <td> &nbsp; </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+       </table>
+      {% endif %}
+    
+      </div>
+    </fieldset>
+{% endblock body %}

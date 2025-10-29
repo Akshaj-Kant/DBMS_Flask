@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Jobseeker - Personal Details{% endblock title %}
+{% block body %}
+
+<form method="POST" action="">
+    {{ form.hidden_tag() }}
+    <fieldset class="container">
+        <legend class="border-bottom mb-4">{{legend}}</legend>
+        <div class="col-md-6">
+            {{ form.fullname.label(class="form-label") }}
+            {% if form.fullname.errors %}
+            {{ form.fullname(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.fullname.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.fullname(class="form-control") }}
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            {{ form.gender.label(class="form-label") }}
+            {% if form.gender.errors %}
+            {{ form.gender(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.gender.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.gender(class="form-control") }}
+            {% endif %}
+
+        </div>
+        <div class="col-md-6">
+            {{ form.contactno.label(class="form-label") }}
+            {% if form.contactno.errors %}
+            {{ form.contactno(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.contactno.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.contactno(class="form-control") }}
+            {% endif %}
+        </div>
+
+
+        <div class="col-md-6">
+            {{ form.city.label(class="form-label") }}
+            {% if form.city.errors %}
+            {{ form.city(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.city.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.city(class="form-control") }}
+            {% endif %}
+        </div>        
+        <div class="col-md-6">
+            {{ form.dob.label(class="form-label") }}
+            {% if form.dob.errors %}
+            {{ form.dob(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.dob.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.dob(class="form-control") }}
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            {{ form.college.label(class="form-label") }}
+            {% if form.college.errors %}
+            {{ form.college(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.college.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.college(class="form-control") }}
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            {{ form.qualification.label(class="form-label") }}
+            {% if form.qualification.errors %}
+            {{ form.qualification(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.qualification.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.qualification(class="form-control") }}
+            {% endif %}
+
+        </div>
+
+        <div class="col-md-6">
+            {{ form.totalexp.label(class="form-label") }}
+            {% if form.totalexp.errors %}
+            {{ form.totalexp(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.totalexp.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.totalexp(class="form-control") }}
+            {% endif %}
+
+        </div>
+
+        <div class="col-md-6">
+            {{ form.profession.label(class="form-label") }}
+            {% if form.profession.errors %}
+            {{ form.profession(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.profession.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.profession(class="form-control") }}
+            {% endif %}
+        </div>
+
+        <br>
+
+        <div class="container">
+            {{ form.submit(class="btn btn-outline-info") }}
+        </div>            
+
+    </fieldset>
+
+</form>
+
+
+{% endblock body %}

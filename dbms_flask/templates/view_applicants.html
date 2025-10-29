@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}View Applicants{% endblock title %}
+{% block body %}
+
+
+  <fieldset class="container">
+   
+        
+    <legend class="border-bottom mb-4"> Applicants</legend>
+    
+    
+    <div class="col-md-6">
+      {% if viewrecord|length>0 %} 
+      <table class="table table-sm">
+      
+        <tbody>
+          <tr class="table-danger">
+            <th>Name</th>
+            <th>Email</th>
+            <th></th>
+           
+            
+          </tr>
+          {% for item in viewrecord %}
+    
+          <tr class="table-warning">
+            <td><a href="{{url_for('search.view_jsr',id=item[0].id)}}">{{item[0].name}}</a></td>
+            <td>{{item[0].email}}</td>
+            <td><a class="btn btn-danger btn-sm" type="button" href="{{url_for('users.send_email',email=item[0].email,id=item[1].job_id)}}">Send Mail</a></td>
+            
+          </tr>
+          
+
+          {% endfor %}
+        </tbody>
+        
+      </table>
+      
+        
+      {% else %}
+       
+        <div class="p-1 mb-2 bg-info text-white">No Applicants</div>
+
+      {% endif %}
+    </div>
+      
+
+    
+    
+    
+  </fieldset>
+
+{% endblock body %}

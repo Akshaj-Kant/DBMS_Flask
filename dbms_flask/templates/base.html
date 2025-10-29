@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}
+        
+    {% endblock title %}</title>
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    
+  </head>
+  <body background="static\pic.jpg" style="background-repeat: no-repeat;">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container">
+        <a class="btn btn-secondary btn-sm" type="button" href="{{ url_for('main.home') }}">Home</a>&nbsp;&nbsp;
+       {% if current_user.is_authenticated %}
+        {% if current_user.usertype==1 %}
+        <a class="btn btn-secondary btn-sm" type="button" href="{{ url_for('search.search_jobs')}}"  aria-current="page">Search Jobs</a>&nbsp;&nbsp;
+        <a class="btn btn-secondary btn-sm" type="button" href="{{ url_for('search.search_emp')}}"  aria-current="page">Companies</a>
+        {% else %}
+        <a class="btn btn-secondary btn-sm" type="button" href="{{ url_for('search.search_jsr')}}"  aria-current="page">Search Candidates</a>
+        {% endif %}
+        {% else %}
+        
+       {% endif %}
+        
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          
+            
+         
+        </div>
+        <div class="navbar-nav">
+          {% if current_user.is_authenticated %}
+            {% if current_user.usertype==1 %}
+            <span class="align-middle">Jobseeker {% print(current_user.name)%} Logged In
+            {% else %} 
+            <span class="align-middle">Welcome Employer {% print(current_user.name)%} Logged In
+            {% endif %}
+            <a class="btn btn-secondary btn-sm" type="button" href="{{ url_for('users.account') }}">Profile</a>&nbsp;&nbsp;
+            <a class="btn btn-secondary btn-sm" type="button" href="{{ url_for('users.logout') }}">Logout</a>
+          {% else %}
+            <a class="btn btn-secondary btn-sm" type="button" href="{{ url_for('users.login') }}">Login</a>&nbsp;&nbsp;
+            <a class="btn btn-danger btn-sm" type="button" href="{{ url_for('users.register') }}">Register</a>
+          {% endif %}
+            
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="row">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} text-center">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </div>
+    
+      <div class="row">
+       
+        <br>
+     
+       {% if current_user.is_authenticated %}
+       <div class="bg-primary col-2 mx-auto">
+       
+        {% if current_user.usertype==1 %}
+ 
+        <a class="btn btn-info btn-sm mt-1 mb-1" href="{{ url_for('jobseekers.view1') }}" style="width:160px; height:40px;">Personal Details</a>
+        <a class="btn btn-info btn-sm mt-1 mb-1" href="{{ url_for('jsr_skills.view2') }}" style="width:160px; height:40px;">Skills </a>
+        <a class="btn btn-info btn-sm mt-1 mb-1" href="{{ url_for('jsr_exps.view3') }}" style="width:160px; height:40px;">Experience </a>
+        <a class="btn btn-info btn-sm mt-1 mb-1" href="{{ url_for('jsr_certs.view4') }}" style="width:160px; height:40px;">Certification </a>
+        <a class="btn btn-info btn-sm mt-1 mb-1" href="{{ url_for('jsr_projects.view7') }}" style="width:160px; height:40px;">Projects </a>
+        <a class="btn btn-info btn-sm mt-1 mb-1" href="{{ url_for('jobapplicants.view8') }}" style="width:160px; height:40px;">Applied Jobs </a>
+        {% else %}
+        <a class="btn btn-info btn-sm mt-1 mb-1" href="{{ url_for('employers.view5') }}" style="width:160px; height:40px;">Employer Details</a>
+        <a class="btn btn-info btn-sm mt-1 mb-1" href="{{ url_for('jobopenings.addnew6') }}" style="width:160px; height:40px;">Post a Job </a>
+        <a class="btn btn-info btn-sm mt-1 mb-1" href="{{ url_for('jobopenings.view6') }}" style="width:160px; height:40px;">View Jobs </a>
+        <br>
+        <br>
+        <br><br><br><br><br>
+        {% endif %}
+        {% else %}
+          <div class="col-2">
+       {% endif %}
+       <br><br><br><br><br><br><br><br><br><br><br>
+
+      </div>
+      <div class="col-10">
+
+
+        
+    {% block body %}
+      </div>
+    {% endblock body %}
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+
+  </body>
+</html>

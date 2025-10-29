@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Search Jobseeker{% endblock title %}
+{% block body %}
+
+
+    <fieldset class="container">
+      <legend class="border-bottom mb-4">Candidates</legend>
+      <div class="col-md-8">
+
+        {% if viewrecord %}
+         <table class="table table-sm">
+      
+        <tbody>
+          {% for item in viewrecord %}
+          <tr>
+            <th class="table-danger" width="200px">Full Name</th>
+            <td class="table-warning">
+                {% if item[1].user_id == null %}
+                    <a href="{{url_for('search.view_jsr',id=item[0].id)}}">{{item[0].name}}</a>
+                {% else %}
+                    <a href="{{url_for('search.view_jsr',id=item[1].user_id)}}">{{item[1].fullname}}</a>
+                {% endif %}
+                
+            </td>
+          </tr>
+          <tr> <th class="table-danger">Gender</th>
+            <td class="table-warning">
+            {% if item[1].gender==1 %}
+              Male 
+            {% else %}
+              {% if item[1].gender==2 %}
+                Female 
+              {% else %}
+                Rather Not Say
+              {% endif %}
+            {% endif %}
+           
+            </td>
+          </tr>
+          <tr>
+            <th class="table-danger">Contact No</th>
+            <td class="table-warning">{{item[1].contactno}}</td>
+          </tr> 
+          <tr>
+            <th class="table-danger">DOB</th>
+            <td class="table-warning">
+              {% if item[1].dob %}
+              {{item[1].dob.date()}}
+              {% endif %}
+            </td>
+          </tr>  
+          <tr>
+            <th class="table-danger">City</th>
+            <td class="table-warning">{{item[1].city}}</td>
+          </tr>  
+          <tr>
+            <th class="table-danger">College</th>
+            <td class="table-warning">{{item[1].college}}</td>
+          </tr>  
+          <tr>
+            <th class="table-danger">Qualification</th>
+            <td class="table-warning">{{item[1].qualification}}</td>
+          </tr>     
+          <tr>
+            <th class="table-danger">Total Experience</th>
+            <td class="table-warning">{{item[1].totalexp}}</td>
+          </tr>  
+          <tr>
+            <th class="table-danger">Profession</th>
+            <td class="table-warning">{{item[1].profession}}</td>
+          </tr>  
+          <tr><td>&nbsp;</td></tr>
+           
+         
+          {% endfor %}
+        </tbody>
+       </table>
+      {% endif %}
+    
+      </div>
+    </fieldset>
+
+{% endblock body %}

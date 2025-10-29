@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Projects{% endblock title %}
+{% block body %}
+
+
+<form method="POST" action="">
+    {{ form.hidden_tag() }}
+    <fieldset class="container">
+        <legend class="border-bottom mb-4">{{legend}}</legend>
+
+
+        <div class="col-md-6">
+            {{ form.projname.label(class="form-label") }}
+            {% if form.projname.errors %}
+            {{ form.projname(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.projname.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.projname(class="form-control") }}
+            {% endif %}
+        </div>
+
+        <div class="col-md-6">
+            {{ form.description.label(class="form-label") }}
+            {% if form.description.errors %}
+            {{ form.description(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.description.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.description(class="form-control") }}
+            {% endif %}
+        </div>
+        <br>
+
+        <div class="form-group">
+            {{ form.submit(class="btn btn-outline-info") }}
+        </div>
+
+    </fieldset>
+</form>
+
+
+{% endblock body %}

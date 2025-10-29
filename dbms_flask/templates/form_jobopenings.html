@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Post a Job{% endblock title %}
+{% block body %}
+
+
+<form method="POST" action="">
+    {{ form.hidden_tag() }}
+    <fieldset class="container">
+        <legend class="border-bottom mb-4">{{legend}}</legend>
+
+        <div class="col-md-6">
+            {{ form.title.label(class="form-label") }}
+            {% if form.title.errors %}
+            {{ form.title(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.title.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.title(class="form-control") }}
+            {% endif %}
+        </div>
+
+        <div class="col-md-6">
+            {{ form.skills.label(class="form-label") }}
+            {% if form.skills.errors %}
+            {{ form.skills(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.skills.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.skills(class="form-control") }}
+            {% endif %}
+        </div>
+
+
+        <div class="col-md-6">
+            {{ form.description.label(class="form-label") }}
+            {% if form.description.errors %}
+            {{ form.description(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.description.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.description(class="form-control") }}
+            {% endif %}
+        </div>
+
+
+        <div class="col-md-6">
+            {{ form.numopening.label(class="form-label") }}
+            {% if form.numopening.errors %}
+            {{ form.numopening(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.numopening.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.numopening(class="form-control") }}
+            {% endif %}
+        </div>
+
+        <div class="col-md-6">
+            {{ form.totalexp.label(class="form-label") }}
+            {% if form.totalexp.errors %}
+            {{ form.totalexp(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.totalexp.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.totalexp(class="form-control") }}
+            {% endif %}
+        </div>
+
+        <div class="col-md-6">
+            {{ form.status.label(class="form-label") }}
+            {% if form.status.errors %}
+            {{ form.status(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.status.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+
+            {% if editmode==1: %}
+            {{ form.status() }}
+            {% else %}
+            {{ form.status_add() }}
+            {% endif %}
+
+            {% endif %}
+        </div>
+
+        <br>
+
+        <div class="form-group">
+            {{ form.submit(class="btn btn-outline-info") }}
+        </div>
+
+    </fieldset>
+</form>
+
+
+{% endblock body %}

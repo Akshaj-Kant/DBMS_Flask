@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}View Jobs{% endblock title %}
+{% block body %}
+
+
+<fieldset class="container">
+  <legend class="border-bottom mb-4">View Jobs</legend>
+  <div class="col-md-8">
+    {% if viewrecord|length>0 %}
+    <table class="table table-lg">
+
+      <tbody class="table-secondary">
+
+        {% for item in viewrecord %}
+        <tr>
+          <th>Job Title</th>
+          <td>{{item.title}}</td>
+        </tr>
+        <tr>
+          <th>Skills</th>
+          <td>{{item.skills}}</td>
+        </tr>
+        <tr>
+          <th>Description</th>
+          <td>{{item.description}}</td>
+        </tr>
+        <tr>
+          <th>No. of Openings</th>
+          <td>{{item.numopening}}</td>
+        </tr>  
+        <tr>
+          <th>Experience (Years)</th>
+          <td>{{item.totalexp}}</td>
+        </tr>  
+        <tr>
+          <th>Date Posted</th>
+          <td>{{item.dateposted}}</td>
+        </tr>  
+        <tr>
+          <th>Status</th>
+          <td>
+            {% if item.status %}
+            Open
+            {% else %}
+            Close
+            {% endif %}
+
+          </td>
+        </tr>
+        <tr>
+          <td class="table-light"><a class="btn btn-outline-secondary btn-sm mx-1" type="button"
+              href="{{url_for('jobopenings.updaterec6',id=item.id,currentuserid=current_user.get_id())}}">Edit </a>
+              <a class="btn btn-outline-danger btn-sm mx-1" type="button"
+              href="{{url_for('jobopenings.delrec6',id=item.id,currentuserid=current_user.get_id())}}">Delete </a>
+            </td>
+          <td class="table-light">
+          <a class="btn btn-outline-danger btn-sm mx-1"
+              href="{{url_for('jobapplicants.viewapplicants',id=item.id,currentuserid=current_user.get_id())}}" type="button">View Applicants </a></td>
+        </tr>
+
+        {% endfor %}
+      </tbody>
+
+    </table>
+    {% endif %}
+  </div>
+
+</fieldset>
+
+
+
+
+{% endblock body %}

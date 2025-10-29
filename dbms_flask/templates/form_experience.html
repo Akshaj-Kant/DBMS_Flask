@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Experience{% endblock title %}
+{% block body %}
+
+
+<form method="POST" action="">
+    {{ form.hidden_tag() }}
+    <fieldset class="container">
+        <legend class="border-bottom mb-4">{{legend}}</legend>
+
+
+        <div class="col-md-6">
+            {{ form.company.label(class="form-label") }}
+            {% if form.company.errors %}
+            {{ form.company(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.company.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.company(class="form-control") }}
+            {% endif %}
+        </div>
+
+        <div class="col-md-6">
+            {{ form.designation.label(class="form-label") }}
+            {% if form.designation.errors %}
+            {{ form.designation(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.designation.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.designation(class="form-control") }}
+            {% endif %}
+        </div>
+
+
+        <div class="col-md-6">
+            {{ form.startyear.label(class="form-label") }}
+            {% if form.startyear.errors %}
+            {{ form.startyear(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.startyear.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.startyear(class="form-control") }}
+            {% endif %}
+        </div>
+
+
+        <div class="col-md-6">
+            {{ form.endyear.label(class="form-label") }}
+            {% if form.endyear.errors %}
+            {{ form.endyear(class="form-control form-control-lg is-invalid") }}
+            <div class="invalid-feedback">
+                {% for error in form.endyear.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            {{ form.endyear(class="form-control") }}
+            {% endif %}
+        </div>
+
+        <br>
+
+        <div class="form-group">
+            {{ form.submit(class="btn btn-outline-info") }}
+        </div>
+
+    </fieldset>
+</form>
+
+
+{% endblock body %}

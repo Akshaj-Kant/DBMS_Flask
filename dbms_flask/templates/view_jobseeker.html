@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}View Personal Details{% endblock title %}
+{% block body %}
+
+<fieldset class="container">
+<legend class="border-bottom mb-4">Personal Details</legend>
+
+  {% if viewrecord %}
+  <div class="col-md-6">
+    <table class="table table-sm">
+      <tbody class="table-secondary">
+        <tr>
+          <th>Full Name</th>
+          <td>{{viewrecord.fullname}}</td>
+
+        </tr>
+        <tr>
+          <th>Gender</th>
+          <td>
+            {% if viewrecord.gender==1 %}
+              Male
+            {% else %}
+              {% if viewrecord.gender==2 %}
+                Female
+              {% else %}
+                Rather Not Say
+              {% endif %}
+            {% endif %}
+            </td>
+        </tr>
+        <tr>
+          <th>Contact No</th>
+          <td>{{viewrecord.contactno}}</td>
+        </tr>
+        <tr>
+          <th>City</th>
+          <td>{{viewrecord.city}}</td>
+        </tr>
+        <tr>
+          <th>DOB</th>
+          <td>{{viewrecord.dob.date()}}</td>
+        </tr>
+        <tr>
+          <th>College</th>
+          <td>{{viewrecord.college}}</td>
+        </tr>
+        <tr>
+          <th>Qualification</th>
+          <td>{{viewrecord.qualification}}</td>
+        </tr>
+        <tr>
+          <th>Total Experience</th>
+          <td>{{viewrecord.totalexp}}</td>
+        </tr>
+
+        <tr>
+          <th>Profession</th>
+          <td>{{viewrecord.profession}}</td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <a class="btn btn-outline-secondary btn-sm mx-1"
+                href="{{ url_for('jobseekers.updaterec1',id=viewrecord.user_id) }}" type="button">Edit </a>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+    <a class="btn btn-warning" type="button" href="{{ url_for('jobseekers.addnew1') }}">Add Details </a>
+  </div>
+
+  {% endif %}
+
+
+</fieldset>
+
+{% endblock body %}
